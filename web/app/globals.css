@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* VeriClaim: deep navy, cool mist, hairlines, mono micro labels. */
+
+@theme {
+  --color-vc-night: #0b0e18;
+  --color-vc-slate: #2a3040;
+  --color-vc-mist: #edeff3;
+  --color-vc-mist-2: #e4e7ed;
+  --color-vc-white: #ffffff;
+  --color-vc-cream: #f1ede5;
+
+  --color-vc-ink: #0f121a;
+  --color-vc-ink-2: #4b505d;
+  --color-vc-ink-3: #868b97;
+  --color-vc-ink-4: #b3b7c0;
+
+  --color-vc-line: #d8dbe2;
+  --color-vc-line-2: #c3c7d0;
+
+  --color-vc-ok: #24935f;
+  --color-vc-ok-soft: #73d3a5;
+  --color-vc-bad: #d4532f;
+  --color-vc-bad-soft: #f2906f;
+  --color-vc-info: #4a5bd4;
+  --color-vc-info-soft: #a3adff;
+  --color-vc-warn: #b9832a;
+
+  --font-vc-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-vc-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-vc: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --vc-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230F121A' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    min-height: 100vh;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::selection {
+    background-color: var(--color-vc-ink);
+    color: var(--color-vc-cream);
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  :where(a, button, summary, [role="button"]):focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.5;
+    cursor: pointer;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  details > summary {
+    list-style: none;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* Dark navy surface with a soft light from above. */
+@utility vc-dark {
+  background-color: var(--color-vc-night);
+  background-image:
+    radial-gradient(70% 55% at 50% 0%, rgb(150 162 196 / 0.28), transparent 70%),
+    linear-gradient(180deg, #232938 0%, #121624 48%, #0b0e18 100%);
+  color: #ffffff;
+}
+
+/* Translucent panel used on dark surfaces. */
+@utility vc-panel {
+  background-color: rgb(8 10 20 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(10px);
+}
+
+/* The vertical light beam. */
+@keyframes vc-beam {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: translateX(-50%) scaleX(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.12);
+  }
+}
+
+.vc-beam {
+  animation: vc-beam 7s ease-in-out infinite;
+}
+
+/* Ticker strip. */
+@keyframes vc-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.vc-marquee {
+  animation: vc-marquee 60s linear infinite;
+}
+
+/* Slowly turning dashed rings. */
+@keyframes vc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vc-spin {
+  animation: vc-spin 90s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Sparkline draws itself. */
+@keyframes vc-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.vc-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: vc-draw 2.2s var(--ease-vc) 0.6s forwards;
+}
+
+@keyframes vc-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.vc-shimmer {
+  background-image: linear-gradient(90deg, var(--color-vc-mist-2) 0%, #f3f4f7 50%, var(--color-vc-mist-2) 100%);
+  background-size: 200% 100%;
+  animation: vc-shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .vc-draw {
+    stroke-dashoffset: 0;
+  }
+}

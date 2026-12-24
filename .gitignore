@@ -1,0 +1,25 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.next/
+node_modules/
+data/raw/
+*.log
+participants-github.csv
+invite-results-*.csv
+HackShield-2026-Data-AI-participants.xlsx
+participants-email-list*.txt
+/models/
+data/*.sqlite3*
+
+.ocr-runtime/
+
+# Build output that Next.js and tsc regenerate
+web/tsconfig.tsbuildinfo
+web/next-env.d.ts
+
+# Local design references
+inspo.png

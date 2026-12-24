@@ -1,0 +1,1060 @@
+{
+  "metrics": {
+    "decision_correct": 17,
+    "route_correct": 16,
+    "valid_citations": 79,
+    "supported_citations": 79,
+    "support_complete": 17,
+    "citations": 79,
+    "fields_correct": 33,
+    "fields_total": 33,
+    "fraud_false_positives": 1,
+    "fraud_false_negatives": 0,
+    "fraud_negatives": 16,
+    "p95_ms": 84.24,
+    "stage_p95_ms": {
+      "document_extraction": 5.49,
+      "vision": 35.73,
+      "consistency_audit": 1.69,
+      "policy_retrieval": 1.85,
+      "snapshot_validation": 29.57,
+      "policy_interpretation": 28.72,
+      "decision_gate": 3.85
+    },
+    "policy_cases": 3,
+    "policy_versions_correct": 3,
+    "policy_payouts_correct": 3,
+    "policy_citations_correct": 3,
+    "policy_required_found": 7,
+    "policy_required_total": 7,
+    "policy_out_of_scope": 0
+  },
+  "cases": [
+    {
+      "id": "EV-01",
+      "scenario": "Front bumper impact; estimate agrees with form",
+      "decision": "covered",
+      "route": "automatic",
+      "expected_route": "automatic",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 5,
+      "valid_citations": 5,
+      "supported_citations": 5,
+      "support_complete": true,
+      "fields_correct": 3,
+      "fields_total": 3,
+      "latency_ms": 84.24,
+      "degraded": null,
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "completed",
+          "duration_ms": 2.0
+        },
+        {
+          "name": "vision",
+          "status": "not_provided",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 1.69
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 1.85
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 29.57
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.03
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 2.21
+        }
+      ],
+      "policy_check": null
+    },
+    {
+      "id": "EV-02",
+      "scenario": "Damage to right front door; deductible exceeds repair cost",
+      "decision": "covered",
+      "route": "automatic",
+      "expected_route": "automatic",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 5,
+      "valid_citations": 5,
+      "supported_citations": 5,
+      "support_complete": true,
+      "fields_correct": 3,
+      "fields_total": 3,
+      "latency_ms": 14.87,
+      "degraded": null,
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "completed",
+          "duration_ms": 0.43
+        },
+        {
+          "name": "vision",
+          "status": "not_provided",
+          "duration_ms": 0.01
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.1
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.24
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 2.22
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 2.43
+        }
+      ],
+      "policy_check": null
+    },
+    {
+      "id": "EV-03",
+      "scenario": "Collision before the policy starts",
+      "decision": "not_covered",
+      "route": "automatic",
+      "expected_route": "automatic",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 3,
+      "valid_citations": 3,
+      "supported_citations": 3,
+      "support_complete": true,
+      "fields_correct": 3,
+      "fields_total": 3,
+      "latency_ms": 11.78,
+      "degraded": null,
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "completed",
+          "duration_ms": 0.49
+        },
+        {
+          "name": "vision",
+          "status": "not_provided",
+          "duration_ms": 0.04
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.07
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.18
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 1.79
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 1.91
+        }
+      ],
+      "policy_check": null
+    },
+    {
+      "id": "EV-04",
+      "scenario": "Engine failure without impact",
+      "decision": "not_covered",
+      "route": "automatic",
+      "expected_route": "automatic",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 3,
+      "valid_citations": 3,
+      "supported_citations": 3,
+      "support_complete": true,
+      "fields_correct": 0,
+      "fields_total": 0,
+      "latency_ms": 11.13,
+      "degraded": null,
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "missing_document",
+          "duration_ms": 0.15
+        },
+        {
+          "name": "vision",
+          "status": "not_provided",
+          "duration_ms": 0.01
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.06
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.27
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 2.25
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 2.26
+        }
+      ],
+      "policy_check": null
+    },
+    {
+      "id": "EV-05",
+      "scenario": "Estimate has yet to arrive",
+      "decision": "undetermined",
+      "route": "human_review",
+      "expected_route": "human_review",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 4,
+      "valid_citations": 4,
+      "supported_citations": 4,
+      "support_complete": true,
+      "fields_correct": 0,
+      "fields_total": 0,
+      "latency_ms": 11.06,
+      "degraded": null,
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "missing_document",
+          "duration_ms": 0.12
+        },
+        {
+          "name": "vision",
+          "status": "not_provided",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.06
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.28
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 2.41
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 2.36
+        }
+      ],
+      "policy_check": null
+    },
+    {
+      "id": "EV-06",
+      "scenario": "Estimate PDF is damaged",
+      "decision": "undetermined",
+      "route": "human_review",
+      "expected_route": "human_review",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 4,
+      "valid_citations": 4,
+      "supported_citations": 4,
+      "support_complete": true,
+      "fields_correct": 0,
+      "fields_total": 0,
+      "latency_ms": 18.92,
+      "degraded": "corrupt_pdf",
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "extraction_failed",
+          "duration_ms": 5.49
+        },
+        {
+          "name": "vision",
+          "status": "not_provided",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.05
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.31
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 3.06
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 2.83
+        }
+      ],
+      "policy_check": null
+    },
+    {
+      "id": "EV-07",
+      "scenario": "Estimate predates the collision and total differs",
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "expected_route": "fraud_review",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": true,
+      "fraud_flagged": true,
+      "citations": 6,
+      "valid_citations": 6,
+      "supported_citations": 6,
+      "support_complete": true,
+      "fields_correct": 3,
+      "fields_total": 3,
+      "latency_ms": 16.83,
+      "degraded": null,
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "completed",
+          "duration_ms": 0.46
+        },
+        {
+          "name": "vision",
+          "status": "not_provided",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.1
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.3
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 3.14
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 3.85
+        }
+      ],
+      "policy_check": null
+    },
+    {
+      "id": "EV-08",
+      "scenario": "Original amount omitted tax; corrected estimate received",
+      "decision": "undetermined",
+      "route": "fraud_review",
+      "expected_route": "human_review",
+      "decision_correct": true,
+      "route_correct": false,
+      "fraud_expected": false,
+      "fraud_flagged": true,
+      "citations": 6,
+      "valid_citations": 6,
+      "supported_citations": 6,
+      "support_complete": true,
+      "fields_correct": 3,
+      "fields_total": 3,
+      "latency_ms": 16.88,
+      "degraded": null,
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "completed",
+          "duration_ms": 0.58
+        },
+        {
+          "name": "vision",
+          "status": "not_provided",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.13
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.34
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 3.64
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.03
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 2.95
+        }
+      ],
+      "policy_check": null
+    },
+    {
+      "id": "EV-09",
+      "scenario": "Claimed part differs from the estimate",
+      "decision": "undetermined",
+      "route": "human_review",
+      "expected_route": "human_review",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 4,
+      "valid_citations": 4,
+      "supported_citations": 4,
+      "support_complete": true,
+      "fields_correct": 3,
+      "fields_total": 3,
+      "latency_ms": 13.16,
+      "degraded": null,
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "completed",
+          "duration_ms": 0.55
+        },
+        {
+          "name": "vision",
+          "status": "not_provided",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.11
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.37
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 1.89
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 2.58
+        }
+      ],
+      "policy_check": null
+    },
+    {
+      "id": "EV-10",
+      "scenario": "Scanned estimate with OCR service unavailable",
+      "decision": "undetermined",
+      "route": "human_review",
+      "expected_route": "human_review",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 4,
+      "valid_citations": 4,
+      "supported_citations": 4,
+      "support_complete": true,
+      "fields_correct": 0,
+      "fields_total": 0,
+      "latency_ms": 18.87,
+      "degraded": "ocr_outage",
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "ocr_unavailable",
+          "duration_ms": 2.43
+        },
+        {
+          "name": "vision",
+          "status": "not_provided",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.05
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.94
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 2.98
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 3.26
+        }
+      ],
+      "policy_check": null
+    },
+    {
+      "id": "EV-11",
+      "scenario": "Complete claim during policy and vision model outages",
+      "decision": "covered",
+      "route": "automatic",
+      "expected_route": "automatic",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 5,
+      "valid_citations": 5,
+      "supported_citations": 5,
+      "support_complete": true,
+      "fields_correct": 3,
+      "fields_total": 3,
+      "latency_ms": 80.24,
+      "degraded": "models_offline",
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "completed",
+          "duration_ms": 0.57
+        },
+        {
+          "name": "vision",
+          "status": "unavailable",
+          "duration_ms": 35.73
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.15
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.29
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 2.49
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "unavailable",
+          "duration_ms": 28.72
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 2.37
+        }
+      ],
+      "policy_check": null
+    },
+    {
+      "id": "EV-12",
+      "scenario": "Photo bytes are unreadable and estimate is missing",
+      "decision": "undetermined",
+      "route": "human_review",
+      "expected_route": "human_review",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 4,
+      "valid_citations": 4,
+      "supported_citations": 4,
+      "support_complete": true,
+      "fields_correct": 0,
+      "fields_total": 0,
+      "latency_ms": 13.71,
+      "degraded": "corrupt_photo",
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "missing_document",
+          "duration_ms": 0.12
+        },
+        {
+          "name": "vision",
+          "status": "invalid_image",
+          "duration_ms": 0.08
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.09
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.29
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 2.48
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 2.62
+        }
+      ],
+      "policy_check": null
+    },
+    {
+      "id": "EV-13",
+      "scenario": "Claim before deductible amendment",
+      "decision": "covered",
+      "route": "automatic",
+      "expected_route": "automatic",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 5,
+      "valid_citations": 5,
+      "supported_citations": 5,
+      "support_complete": true,
+      "fields_correct": 3,
+      "fields_total": 3,
+      "latency_ms": 13.71,
+      "degraded": null,
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "completed",
+          "duration_ms": 0.66
+        },
+        {
+          "name": "vision",
+          "status": "not_provided",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.07
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.27
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 2.16
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 2.4
+        }
+      ],
+      "policy_check": {
+        "version": "base",
+        "version_correct": true,
+        "payout": "1120",
+        "payout_correct": true,
+        "retrieved": [
+          "C-01",
+          "C-05"
+        ],
+        "required_found": 2,
+        "required_total": 2,
+        "out_of_scope_found": 0,
+        "citations_correct": true
+      }
+    },
+    {
+      "id": "EV-14",
+      "scenario": "Same claim on amendment effective date",
+      "decision": "covered",
+      "route": "automatic",
+      "expected_route": "automatic",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 6,
+      "valid_citations": 6,
+      "supported_citations": 6,
+      "support_complete": true,
+      "fields_correct": 3,
+      "fields_total": 3,
+      "latency_ms": 13.72,
+      "degraded": null,
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "completed",
+          "duration_ms": 0.44
+        },
+        {
+          "name": "vision",
+          "status": "not_provided",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.1
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.31
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 2.31
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 2.55
+        }
+      ],
+      "policy_check": {
+        "version": "2026-july-amendment",
+        "version_correct": true,
+        "payout": "720",
+        "payout_correct": true,
+        "retrieved": [
+          "A-01",
+          "C-01",
+          "C-05"
+        ],
+        "required_found": 3,
+        "required_total": 3,
+        "out_of_scope_found": 0,
+        "citations_correct": true
+      }
+    },
+    {
+      "id": "EV-15",
+      "scenario": "Same date under a different policy",
+      "decision": "covered",
+      "route": "automatic",
+      "expected_route": "automatic",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 5,
+      "valid_citations": 5,
+      "supported_citations": 5,
+      "support_complete": true,
+      "fields_correct": 3,
+      "fields_total": 3,
+      "latency_ms": 13.06,
+      "degraded": null,
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "completed",
+          "duration_ms": 0.57
+        },
+        {
+          "name": "vision",
+          "status": "not_provided",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.09
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.24
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 2.2
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 2.32
+        }
+      ],
+      "policy_check": {
+        "version": "base",
+        "version_correct": true,
+        "payout": "920",
+        "payout_correct": true,
+        "retrieved": [
+          "C-01",
+          "C-05"
+        ],
+        "required_found": 2,
+        "required_total": 2,
+        "out_of_scope_found": 0,
+        "citations_correct": true
+      }
+    },
+    {
+      "id": "EV-16",
+      "scenario": "Damage detector raises an unexpected exception",
+      "decision": "covered",
+      "route": "automatic",
+      "expected_route": "automatic",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 5,
+      "valid_citations": 5,
+      "supported_citations": 5,
+      "support_complete": true,
+      "fields_correct": 3,
+      "fields_total": 3,
+      "latency_ms": 37.05,
+      "degraded": "vision_exception",
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "completed",
+          "duration_ms": 0.55
+        },
+        {
+          "name": "vision",
+          "status": "unavailable",
+          "duration_ms": 23.78
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.11
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.21
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 2.27
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 2.64
+        }
+      ],
+      "policy_check": null
+    },
+    {
+      "id": "EV-17",
+      "scenario": "Simulated part detections and scan disagree",
+      "decision": "undetermined",
+      "route": "human_review",
+      "expected_route": "human_review",
+      "decision_correct": true,
+      "route_correct": true,
+      "fraud_expected": false,
+      "fraud_flagged": false,
+      "citations": 5,
+      "valid_citations": 5,
+      "supported_citations": 5,
+      "support_complete": true,
+      "fields_correct": 0,
+      "fields_total": 0,
+      "latency_ms": 36.39,
+      "degraded": "multimodal_conflict",
+      "expected_stages_observed": true,
+      "stages": [
+        {
+          "name": "document_extraction",
+          "status": "completed",
+          "duration_ms": 4.67
+        },
+        {
+          "name": "vision",
+          "status": "analyzed",
+          "duration_ms": 12.0
+        },
+        {
+          "name": "consistency_audit",
+          "status": "completed",
+          "duration_ms": 0.39
+        },
+        {
+          "name": "policy_retrieval",
+          "status": "completed",
+          "duration_ms": 0.31
+        },
+        {
+          "name": "snapshot_validation",
+          "status": "completed",
+          "duration_ms": 2.36
+        },
+        {
+          "name": "policy_interpretation",
+          "status": "disabled",
+          "duration_ms": 0.02
+        },
+        {
+          "name": "decision_gate",
+          "status": "completed",
+          "duration_ms": 2.64
+        }
+      ],
+      "policy_check": null
+    }
+  ]
+}

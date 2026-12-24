@@ -6,7 +6,7 @@ VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le sy
 
 ## Team members:
 | Nom complete | github |
-|---|---|---|
+|---|---|
 | Hamza Bouzian | 78hamza |
 | Ahrabare Zakariae | Zakka01 |
 
